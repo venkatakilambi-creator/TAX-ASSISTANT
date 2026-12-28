@@ -1,11 +1,11 @@
 # 💼 Oracle Tax Assistant (Web + PDF RAG)
 
-An advanced, hallucination-free retrieval-augmented generation (RAG) system built with **Streamlit**, **LangChain**, and **Gemini 3.8-flash**. The assistant intelligently routes queries: checking your local ingested PDFs first, and dynamically fallback-searching the live web using **Tavily AI** if local knowledge is insufficient.
+A retrieval-augmented generation (RAG) system built with **Streamlit**, **LangChain**, and **Gemini 3.8-flash**, designed to keep answers grounded in the documents and web pages it retrieves. The assistant intelligently routes queries: checking your local ingested PDFs first, and dynamically fallback-searching the live web using **Tavily AI** if local knowledge is insufficient.
 
 ## 🚀 Features
 * **Smart Conditional Routing:** Evaluates local PDF context before calling external APIs to optimize speed and API costs.
-* **Anti-Hallucination Guardrails:** Enforces a deterministic temperature (`0.0`) and strict systemic boundaries to eliminate creative assumptions.
-* **Visual Source Verification:** Displays color-coded badges in the UI (**Internal PDFs**, **Live Web Search**, or **Combined**) indicating precisely where the answer was derived from.
+* **Grounding Guardrails:** Uses temperature `0.0` and instructs the model to answer only from the retrieved text, and to say so when it can't find a reliable answer. This reduces the risk of made-up answers but can't rule it out, so check the cited sources.
+* **Visual Source Verification:** Displays color-coded badges in the UI (**Public user guides**, **Live Web Search**, or **Combined**) and lists the exact PDF page or web link behind each answer.
 
 ---
 
